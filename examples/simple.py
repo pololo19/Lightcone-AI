@@ -88,8 +88,14 @@ with client.computer.create(kind="browser") as computer:
             label += f" '{action.text}'"
         print(f"[{step + 1}] {label}")
 
-        if action.type in ("terminate", "done", "answer"):
-            print(f"Result: {action.result or action.text or action.status}")
+        if action.type == "terminate":
+            print(f"{action.status}: {action.result}")
+            break
+        elif action.type == "answer":
+            print(f"Answer: {action.result}")
+            break
+        elif action.type == "done":
+            print(f"Done: {action.text}")
             break
 
         execute_action(computer, action)
